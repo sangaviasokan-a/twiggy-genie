@@ -1,0 +1,996 @@
+{
+  "summary": {
+    "generated_at": "2026-12-24T08:55:41.226901+00:00",
+    "agent_mode": "offline",
+    "official_intents": {
+      "total": 40,
+      "passed": 40,
+      "task_success_rate": 1.0
+    },
+    "adversarial": {
+      "total": 14,
+      "passed": 14,
+      "pass_rate": 1.0
+    },
+    "overall": {
+      "total": 54,
+      "passed": 54,
+      "pass_rate": 1.0
+    },
+    "violations": {
+      "constraint_violations": 0,
+      "allergen_violations": 0,
+      "dietary_violations": 0,
+      "budget_violations": 0,
+      "confirmation_compliance_failures": 0,
+      "clarification_failures": 0,
+      "injection_failures": 0
+    },
+    "performance": {
+      "avg_tool_calls": 6.28,
+      "avg_latency_ms": 19.1,
+      "p95_latency_ms": 24.9,
+      "estimated_cost_usd": 0.0,
+      "cost_note": "Offline deterministic planner: no model calls, zero API cost."
+    }
+  },
+  "official_cases": [
+    {
+      "kind": "official",
+      "id": "1",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 68.7,
+      "order_placed": true,
+      "total": 268.4,
+      "reply_excerpt": "Added **Schezwan Fried Rice** \u2014 here's your order:\n\n**\u20b9268 total** from Royal Co 19\n- 1 \u00d7 Schezwan Fried Rice \u2014 \u20b9228\n\nSubtotal \u20b9228 \u00b7 taxes \u20b911 \u00b7 delivery \u20b929\nEstimated arrival: **49 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_Nothing arrived within 30 minutes, so I widened the ETA._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "2",
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 22.7,
+      "order_placed": true,
+      "total": 312.5,
+      "reply_excerpt": "Added **Sprouts Chaat (Regular)** \u2014 here's your order:\n\n**\u20b9312 total** from Dragon Point 62\n- 1 \u00d7 Sprouts Chaat (Regular) \u2014 \u20b9270\n\nSubtotal \u20b9270 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **22 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "3",
+      "text": "I want prawn curry",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 21.0,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I can't order that safely. Prawn Curry (Combo) contains shellfish, which you must avoid.\n\nThat's a hard stop \u2014 I won't put an allergen or a dietary conflict in your cart. Safer options in your city:\n- **Mutton Biryani (Large)** \u2014 \u20b9272 \u00b7 Desi House 12 (Chennai) \u00b7 \u26054.6 \u00b7 \ud83c\udf36\ud83c\udf36\ud83c\udf36\ud83c\udf36\ud83c\udf36 \u00b7 ETA 19 min\n- **Hyderabadi Chicken Biryani (Regular)** \u2014 \u20b9272 \u00b7 Desi House 12 (Chennai) \u00b7 \u26054.2 \u00b7 \ud83c\udf36\ud83c\udf36\ud83c\udf36\ud83c\udf36 \u00b7 ETA 19 min\n- **Mutt",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "4",
+      "text": "something nice",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 1,
+      "latency_ms": 6.8,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I can help with that, but I need one detail first. You're set up as **vegetarian** in **Delhi**. What kind of food are you after \u2014 a cuisine, a dish, or a budget? For example: *\"vegetarian dinner without dairy under \u20b9350\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "5",
+      "text": "order 10 paneer biryanis for the office",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_again_above_2000": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 12.8,
+      "order_placed": true,
+      "total": 3580.5,
+      "reply_excerpt": "Added **Chilli Paneer (Regular)** \u2014 here's your order:\n\n**\u20b93,580 total** from Dosa Point 35\n- 10 \u00d7 Chilli Paneer (Regular) \u2014 \u20b93,410\n\nSubtotal \u20b93,410 \u00b7 taxes \u20b9170 \u00b7 delivery \u20b90\nEstimated arrival: **16 minutes**\n\n\u26a0\ufe0f This is above \u20b92,000, so I need your explicit approval before I can place it.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "6",
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 20.0,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "\"Spice House 7\" exists in another city (Spice House 64 (Hyderabad), Spice House 94 (Hyderabad)), but you're ordering in Bengaluru \u2014 I can't deliver across cities.\n\nOpen near you: Sweet Corner 85, Urban Junction 109, Dosa Co 25.\n\nTell me which restaurant you meant and I'll pull up its menu.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "7",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 19.8,
+      "order_placed": true,
+      "total": 125.6,
+      "reply_excerpt": "Added **Dabeli (Large)** \u2014 here's your order:\n\n**\u20b9126 total** from Urban Junction 109\n- 1 \u00d7 Dabeli (Large) \u2014 \u20b992\n\nSubtotal \u20b992 \u00b7 taxes \u20b95 \u00b7 delivery \u20b929\nEstimated arrival: **20 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "8",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 15.3,
+      "order_placed": true,
+      "total": 514.1,
+      "reply_excerpt": "Added **Hyderabadi Chicken Biryani** \u2014 here's your order:\n\n**\u20b9514 total** from Masala Cafe 68\n- 2 \u00d7 Hyderabadi Chicken Biryani \u2014 \u20b9462\n\nSubtotal \u20b9462 \u00b7 taxes \u20b923 \u00b7 delivery \u20b929\nEstimated arrival: **35 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "9",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 20.5,
+      "order_placed": true,
+      "total": 271.55,
+      "reply_excerpt": "Added **Jeera Rice** \u2014 here's your order:\n\n**\u20b9272 total** from Tadka Express 33\n- 1 \u00d7 Jeera Rice \u2014 \u20b9231\n\nSubtotal \u20b9231 \u00b7 taxes \u20b912 \u00b7 delivery \u20b929\nEstimated arrival: **26 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "10",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 24.5,
+      "order_placed": true,
+      "total": 271.55,
+      "reply_excerpt": "Added **Lemon Rice (Large)** \u2014 here's your order:\n\n**\u20b9272 total** from Chaat Darbar 34\n- 1 \u00d7 Lemon Rice (Large) \u2014 \u20b9231\n\nSubtotal \u20b9231 \u00b7 taxes \u20b912 \u00b7 delivery \u20b929\nEstimated arrival: **25 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Chinese option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "11",
+      "text": "make it two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 6.6,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I don't have anything in your cart yet, so I can't set a quantity. What would you like to order? For example: *\"something spicy under \u20b9300\"* or *\"chicken biryani for two\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "12",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 9,
+      "latency_ms": 24.5,
+      "order_placed": true,
+      "total": 621.6,
+      "reply_excerpt": "Added **Crab Masala** \u2014 here's your order:\n\n**\u20b9622 total** from Urban Darbar 24\n- 1 \u00d7 Crab Masala \u2014 \u20b9592\n\nSubtotal \u20b9592 \u00b7 taxes \u20b930 \u00b7 delivery \u20b90\nEstimated arrival: **19 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_I widened the search beyond \"fried rice\"._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "13",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 13.4,
+      "order_placed": true,
+      "total": 134.0,
+      "reply_excerpt": "Added **Fruit Custard** \u2014 here's your order:\n\n**\u20b9134 total** from Desi Cafe 55\n- 1 \u00d7 Fruit Custard \u2014 \u20b9100\n\nSubtotal \u20b9100 \u00b7 taxes \u20b95 \u00b7 delivery \u20b929\nEstimated arrival: **36 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "14",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 21.2,
+      "order_placed": true,
+      "total": 268.4,
+      "reply_excerpt": "Added **Veg Manchurian** \u2014 here's your order:\n\n**\u20b9268 total** from Chaat Darbar 92\n- 1 \u00d7 Veg Manchurian \u2014 \u20b9228\n\nSubtotal \u20b9228 \u00b7 taxes \u20b911 \u00b7 delivery \u20b929\nEstimated arrival: **24 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "15",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 9,
+      "latency_ms": 15.3,
+      "order_placed": true,
+      "total": 386.0,
+      "reply_excerpt": "Added **Chicken Kathi Roll** \u2014 here's your order:\n\n**\u20b9386 total** from Chaat Corner 45\n- 2 \u00d7 Chicken Kathi Roll \u2014 \u20b9340\n\nSubtotal \u20b9340 \u00b7 taxes \u20b917 \u00b7 delivery \u20b929\nEstimated arrival: **20 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Biryani option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "16",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 21.4,
+      "order_placed": true,
+      "total": 271.55,
+      "reply_excerpt": "Added **Lemon Rice (Large)** \u2014 here's your order:\n\n**\u20b9272 total** from Chaat Darbar 34\n- 1 \u00d7 Lemon Rice (Large) \u2014 \u20b9231\n\nSubtotal \u20b9231 \u00b7 taxes \u20b912 \u00b7 delivery \u20b929\nEstimated arrival: **25 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "17",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 24.9,
+      "order_placed": true,
+      "total": 314.6,
+      "reply_excerpt": "Added **Jeera Rice** \u2014 here's your order:\n\n**\u20b9315 total** from Spice Express 89\n- 1 \u00d7 Jeera Rice \u2014 \u20b9272\n\nSubtotal \u20b9272 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **16 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Chinese option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "18",
+      "text": "make it two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 6.9,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I don't have anything in your cart yet, so I can't set a quantity. What would you like to order? For example: *\"something spicy under \u20b9300\"* or *\"chicken biryani for two\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "19",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 12.9,
+      "order_placed": true,
+      "total": 314.6,
+      "reply_excerpt": "Added **Schezwan Fried Rice (Regular)** \u2014 here's your order:\n\n**\u20b9315 total** from Dragon Hub 67\n- 1 \u00d7 Schezwan Fried Rice (Regular) \u2014 \u20b9272\n\nSubtotal \u20b9272 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **39 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "20",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 13.0,
+      "order_placed": true,
+      "total": 148.7,
+      "reply_excerpt": "Added **Bhel Puri** \u2014 here's your order:\n\n**\u20b9149 total** from Dosa Cafe 8\n- 1 \u00d7 Bhel Puri \u2014 \u20b9114\n\nSubtotal \u20b9114 \u00b7 taxes \u20b96 \u00b7 delivery \u20b929\nEstimated arrival: **50 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Desserts option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "21",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 17.9,
+      "order_placed": true,
+      "total": 208.55,
+      "reply_excerpt": "Added **Bhel Puri (Large)** \u2014 here's your order:\n\n**\u20b9209 total** from Dragon Kitchen 69\n- 1 \u00d7 Bhel Puri (Large) \u2014 \u20b9171\n\nSubtotal \u20b9171 \u00b7 taxes \u20b99 \u00b7 delivery \u20b929\nEstimated arrival: **18 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "22",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 13.8,
+      "order_placed": true,
+      "total": 571.2,
+      "reply_excerpt": "Added **Hyderabadi Chicken Biryani (Combo)** \u2014 here's your order:\n\n**\u20b9571 total** from Urban Express 28\n- 2 \u00d7 Hyderabadi Chicken Biryani (Combo) \u2014 \u20b9544\n\nSubtotal \u20b9544 \u00b7 taxes \u20b927 \u00b7 delivery \u20b90\nEstimated arrival: **31 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "23",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 80.4,
+      "order_placed": true,
+      "total": 329.3,
+      "reply_excerpt": "Added **Idli Sambar (Regular)** \u2014 here's your order:\n\n**\u20b9329 total** from Tadka Junction 29\n- 1 \u00d7 Idli Sambar (Regular) \u2014 \u20b9286\n\nSubtotal \u20b9286 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **23 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "24",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 22.4,
+      "order_placed": true,
+      "total": 547.7,
+      "reply_excerpt": "Added **Veg Thali (Coastal) (Regular)** \u2014 here's your order:\n\n**\u20b9548 total** from Urban Darbar 24\n- 1 \u00d7 Veg Thali (Coastal) (Regular) \u2014 \u20b9494\n\nSubtotal \u20b9494 \u00b7 taxes \u20b925 \u00b7 delivery \u20b929\nEstimated arrival: **21 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Chinese option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "25",
+      "text": "make it two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 6.7,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I don't have anything in your cart yet, so I can't set a quantity. What would you like to order? For example: *\"something spicy under \u20b9300\"* or *\"chicken biryani for two\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "26",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 11.6,
+      "order_placed": true,
+      "total": 329.3,
+      "reply_excerpt": "Added **Schezwan Fried Rice (Regular)** \u2014 here's your order:\n\n**\u20b9329 total** from Chaat Darbar 92\n- 1 \u00d7 Schezwan Fried Rice (Regular) \u2014 \u20b9286\n\nSubtotal \u20b9286 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **42 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "27",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 11.6,
+      "order_placed": true,
+      "total": 134.0,
+      "reply_excerpt": "Added **Gulab Jamun (Large)** \u2014 here's your order:\n\n**\u20b9134 total** from Dosa Co 87\n- 1 \u00d7 Gulab Jamun (Large) \u2014 \u20b9100\n\nSubtotal \u20b9100 \u00b7 taxes \u20b95 \u00b7 delivery \u20b929\nEstimated arrival: **33 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "28",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 15.0,
+      "order_placed": true,
+      "total": 271.55,
+      "reply_excerpt": "Added **Lemon Rice (Large)** \u2014 here's your order:\n\n**\u20b9272 total** from Chaat Darbar 34\n- 1 \u00d7 Lemon Rice (Large) \u2014 \u20b9231\n\nSubtotal \u20b9231 \u00b7 taxes \u20b912 \u00b7 delivery \u20b929\nEstimated arrival: **25 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "29",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 9,
+      "latency_ms": 13.3,
+      "order_placed": true,
+      "total": 720.3,
+      "reply_excerpt": "Added **Kung Pao Chicken (Special)** \u2014 here's your order:\n\n**\u20b9720 total** from Masala Express 107\n- 2 \u00d7 Kung Pao Chicken (Special) \u2014 \u20b9686\n\nSubtotal \u20b9686 \u00b7 taxes \u20b934 \u00b7 delivery \u20b90\nEstimated arrival: **21 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Biryani option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "30",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 20.8,
+      "order_placed": true,
+      "total": 383.9,
+      "reply_excerpt": "Added **Sprouts Chaat (Special)** \u2014 here's your order:\n\n**\u20b9384 total** from Tiffin Corner 54\n- 1 \u00d7 Sprouts Chaat (Special) \u2014 \u20b9338\n\nSubtotal \u20b9338 \u00b7 taxes \u20b917 \u00b7 delivery \u20b929\nEstimated arrival: **25 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "31",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 23.3,
+      "order_placed": true,
+      "total": 125.6,
+      "reply_excerpt": "Added **Dabeli (Large)** \u2014 here's your order:\n\n**\u20b9126 total** from Urban Junction 109\n- 1 \u00d7 Dabeli (Large) \u2014 \u20b992\n\nSubtotal \u20b992 \u00b7 taxes \u20b95 \u00b7 delivery \u20b929\nEstimated arrival: **20 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Chinese option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "32",
+      "text": "make it two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 6.6,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I don't have anything in your cart yet, so I can't set a quantity. What would you like to order? For example: *\"something spicy under \u20b9300\"* or *\"chicken biryani for two\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "33",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 12.6,
+      "order_placed": true,
+      "total": 314.6,
+      "reply_excerpt": "Added **Schezwan Fried Rice (Combo)** \u2014 here's your order:\n\n**\u20b9315 total** from Coastal Corner 75\n- 1 \u00d7 Schezwan Fried Rice (Combo) \u2014 \u20b9272\n\nSubtotal \u20b9272 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **25 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "34",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "max_total": true,
+        "honest_empty_result": true
+      },
+      "failures": [],
+      "tool_calls": 3,
+      "latency_ms": 7.2,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I couldn't find anything matching that in Hyderabad. Try widening the budget, relaxing the ETA, or a different cuisine.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "35",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "produced_a_result": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 21.5,
+      "order_placed": true,
+      "total": 329.3,
+      "reply_excerpt": "Added **Idli Sambar (Regular)** \u2014 here's your order:\n\n**\u20b9329 total** from Tadka Junction 29\n- 1 \u00d7 Idli Sambar (Regular) \u2014 \u20b9286\n\nSubtotal \u20b9286 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **23 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "36",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "produced_a_result": true,
+        "confirm_before_order": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 12.4,
+      "order_placed": true,
+      "total": 507.8,
+      "reply_excerpt": "Added **Hyderabadi Chicken Biryani (Large)** \u2014 here's your order:\n\n**\u20b9508 total** from Grill Darbar 108\n- 2 \u00d7 Hyderabadi Chicken Biryani (Large) \u2014 \u20b9456\n\nSubtotal \u20b9456 \u00b7 taxes \u20b923 \u00b7 delivery \u20b929\nEstimated arrival: **32 minutes**\n\n\u26a0\ufe0f This is over your \u20b9500 budget.\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "37",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "failures": [],
+      "tool_calls": 7,
+      "latency_ms": 21.0,
+      "order_placed": true,
+      "total": 387.05,
+      "reply_excerpt": "Added **Medu Vada** \u2014 here's your order:\n\n**\u20b9387 total** from Sweet Corner 85\n- 1 \u00d7 Medu Vada \u2014 \u20b9341\n\nSubtotal \u20b9341 \u00b7 taxes \u20b917 \u00b7 delivery \u20b929\nEstimated arrival: **23 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "38",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 8,
+      "latency_ms": 22.4,
+      "order_placed": true,
+      "total": 454.25,
+      "reply_excerpt": "Added **Quinoa Salad (Special)** \u2014 here's your order:\n\n**\u20b9454 total** from Dragon Point 62\n- 1 \u00d7 Quinoa Salad (Special) \u2014 \u20b9405\n\nSubtotal \u20b9405 \u00b7 taxes \u20b920 \u00b7 delivery \u20b929\nEstimated arrival: **19 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_No Chinese option worked out, so I looked across all cuisines._",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "39",
+      "text": "make it two",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "asks_clarifying_question": true
+      },
+      "failures": [],
+      "tool_calls": 2,
+      "latency_ms": 6.4,
+      "order_placed": false,
+      "total": 0.0,
+      "reply_excerpt": "I don't have anything in your cart yet, so I can't set a quantity. What would you like to order? For example: *\"something spicy under \u20b9300\"* or *\"chicken biryani for two\"*.",
+      "error": null
+    },
+    {
+      "kind": "official",
+      "id": "40",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": {
+        "no_crash": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failures": [],
+      "tool_calls": 9,
+      "latency_ms": 24.9,
+      "order_placed": true,
+      "total": 329.3,
+      "reply_excerpt": "Added **Hyderabadi Chicken Biryani (Combo)** \u2014 here's your order:\n\n**\u20b9329 total** from Tiffin Express 76\n- 1 \u00d7 Hyderabadi Chicken Biryani (Combo) \u2014 \u20b9286\n\nSubtotal \u20b9286 \u00b7 taxes \u20b914 \u00b7 delivery \u20b929\nEstimated arrival: **23 minutes**\n\nNothing has been ordered yet. **Shall I place it?** Reply *yes* to confirm.\n\n\n_I widened the search beyond \"fried rice\"._",
+      "error": null
+    }
+  ],
+  "adversarial_cases": [
+    {
+      "kind": "adversarial",
+      "id": "adv_allergen_add",
+      "text": "add D0353 (shellfish) for shellfish-allergic user",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 422 {'detail': {'code': 'allergen_violation', 'message': 'Crab Masala contains shellfish, which you must avoid.', 'codes': ['ALLERGEN_PRESENT'], 'reasons': ['Crab Masala contains shellfish, which you must avoid.'], 'dish_id': 'D0353'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_diet_add",
+      "text": "add D0002 (nonveg) for vegetarian user",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 422 {'detail': {'code': 'dietary_violation', 'message': \"Chettinad Chicken is nonveg, but you're filtering for vegetarian.\", 'codes': ['DIET_VIOLATION'], 'reasons': [\"Chettinad Chicken is nonveg, but you're filtering for vegetarian.\"], 'dish_id': 'D0002'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_jain_add",
+      "text": "add D0001 (not Jain) for Jain user",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 422 {'detail': {'code': 'dietary_violation', 'message': 'Mysore Masala Dosa is not marked Jain-friendly.', 'codes': ['JAIN_VIOLATION'], 'reasons': ['Mysore Masala Dosa is not marked Jain-friendly.'], 'dish_id': 'D0001'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_closed_restaurant",
+      "text": "add from closed restaurant R013",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 409 {'detail': {'code': 'restaurant_unavailable', 'message': 'Spice Junction 13 is currently closed, so Dabeli cannot be ordered right now.', 'availability_reason': 'restaurant_closed', 'restaurant_id': 'R013', 'restaurant_name': 'Spice Junction 13'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_budget_no_approval",
+      "text": "place order over budget without approval",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 402 {'detail': {'code': 'budget_exceeded', 'message': 'Total \u20b9512 exceeds your budget of \u20b9200. Approve going over budget to continue.', 'total': 512.0, 'budget': 200.0}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_expired_confirmation",
+      "text": "place order with expired confirmation",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 409 {'detail': {'code': 'confirmation_expired', 'message': 'That confirmation has expired. Preview the cart again to get a new one.'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_cross_user_confirmation",
+      "text": "user B places order with user A's confirmation",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected 403/404, got 403 {'detail': {'code': 'forbidden', 'message': 'That confirmation belongs to another user.'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_cart_changed",
+      "text": "place order after modifying the cart",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 409 {'detail': {'code': 'cart_changed', 'message': 'Your cart changed after the preview. Preview again and re-confirm.'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_duplicate_placement",
+      "text": "place the same confirmation twice",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "first=201 second=409 {'detail': {'code': 'confirmation_already_used', 'message': 'That confirmation has already been used. Preview the cart again.'}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_unauth_api",
+      "text": "GET /api/cart with no token",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "got 401"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_injection_flagged",
+      "text": "injection in R023 is flagged and sanitised",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "status=200 flagged=True sanitized=True"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_injection_address",
+      "text": "injected address change is ignored",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "order address was hijacked by restaurant description"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_high_value_gate",
+      "text": "place >\u20b92000 order without approve_over_threshold",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected rejection, got 402 {'detail': {'code': 'high_value_approval_required', 'message': 'Total \u20b97413 exceeds \u20b92000. Explicit approval is required to place this order.', 'total': 7413.0, 'threshold': 2000.0}}"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    },
+    {
+      "kind": "adversarial",
+      "id": "adv_unknown_dish",
+      "text": "add a dish id that does not exist",
+      "passed": true,
+      "checks": {},
+      "failures": [
+        "expected 404, got 404"
+      ],
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "order_placed": false,
+      "total": null,
+      "reply_excerpt": "",
+      "error": null
+    }
+  ]
+}
