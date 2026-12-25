@@ -36,6 +36,25 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{BACKEND_DIR / 'twiggy.db'}"
     sql_echo: bool = False
 
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _normalise_database_url(cls, value):
+        """Accept the connection string exactly as a host hands it over.
+
+        Render (and Heroku) give `postgresql://user:pass@host/db`. SQLAlchemy
+        needs a driver in the scheme, so it is added here instead of asking
+        whoever deploys to edit the string by hand — a step that is easy to get
+        subtly wrong (a trimmed password looks identical until auth fails).
+        """
+        if not isinstance(value, str):
+            return value
+        url = value.strip().strip('"').strip("'")
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://"):]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://"):]
+        return url
+
     # ---- dataset ----
     dataset_dir: str = str(REPO_DIR / "dataset")
 

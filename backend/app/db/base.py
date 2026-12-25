@@ -18,7 +18,29 @@ def _make_engine(url: str) -> Engine:
     return create_engine(url, **kwargs)
 
 
+def _masked_target(url: str) -> str:
+    """Connection target without the secret — for the startup log.
+
+    Shows the password *length* so a truncated paste is obvious without ever
+    printing the password itself.
+    """
+    try:
+        from sqlalchemy.engine import make_url
+
+        parsed = make_url(url)
+        return (
+            f"{parsed.drivername}://{parsed.username}@{parsed.host}:{parsed.port}"
+            f"/{parsed.database} (password length {len(parsed.password or '')})"
+        )
+    except Exception as exc:  # pragma: no cover - diagnostic only
+        return f"unparseable DATABASE_URL ({type(exc).__name__})"
+
+
 engine = _make_engine(settings.database_url)
+
+import logging  # noqa: E402
+
+logging.getLogger("twiggy.db").info("DB target: %s", _masked_target(settings.database_url))
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
