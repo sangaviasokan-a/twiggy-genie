@@ -782,5 +782,3 @@ twiggy-genie/
 ```
 
 ---
-
-Built for the India AI Open, Round 2 — AI Engineer (Build).
